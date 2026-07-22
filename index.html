@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack Store - تسليم الحسابات</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-anim"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <img src="logo.png" alt="Stack Store Logo" onerror="this.src='data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;rect fill=%22%236366f1%22 width=%22100%22 height=%22100%22 rx=%2212%22/&gt;&lt;text x=%2250%22 y=%2265%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2245%22 font-weight=%22bold%22&gt;S&lt;/text&gt;&lt;/svg&gt;'">
+            <div>
+                <h1>Stack Store</h1>
+                <span>تسليم الحسابات بثقة</span>
+            </div>
+        </div>
+        <div class="admin-badge" id="adminBadge">
+            <span>👑</span>
+            <span>أنت الأدمن</span>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" id="tabDeliveries" data-section="deliveries">
+            <span class="icon">📦</span>
+            <span>التسليمات</span>
+        </button>
+        <button class="nav-tab" id="tabReviews" data-section="reviews">
+            <span class="icon">⭐</span>
+            <span>آراء العملاء</span>
+        </button>
+        <button class="nav-tab" id="tabAdmin" data-section="admin">
+            <span class="icon">🔐</span>
+            <span>لوحة الأدمن</span>
+        </button>
+    </nav>
+
+    <!-- ====== SECTION: DELIVERIES ====== -->
+    <section id="deliveries" class="section active">
+        <!-- Add Delivery Form (Admin Only) -->
+        <div class="admin-panel" id="addDeliveryForm">
+            <div class="card">
+                <div class="card-title">
+                    <span class="icon">📝</span>
+                    تسليم جديد
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>💳 صورة الدفع</label>
+                        <div class="upload-area" id="paymentUpload">
+                            <input type="file" id="paymentFile" accept="image/*">
+                            <div class="upload-content">
+                                <div class="upload-icon">💳</div>
+                                <div class="upload-text">اضغط لرفع صورة الدفع</div>
+                            </div>
+                            <img class="upload-preview" id="paymentPreview" alt="معاينة الدفع">
+                        </div>
+                        <button class="upload-remove" id="paymentRemove">❌ إزالة الصورة</button>
+                    </div>
+                    <div class="form-group">
+                        <label>📤 صورة التسليم</label>
+                        <div class="upload-area" id="deliveryUpload">
+                            <input type="file" id="deliveryFile" accept="image/*">
+                            <div class="upload-content">
+                                <div class="upload-icon">📤</div>
+                                <div class="upload-text">اضغط لرفع صورة التسليم</div>
+                            </div>
+                            <img class="upload-preview" id="deliveryPreview" alt="معاينة التسليم">
+                        </div>
+                        <button class="upload-remove" id="deliveryRemove">❌ إزالة الصورة</button>
+                    </div>
+                </div>
+                <div class="form-group date-group" style="margin-top: 15px;">
+                    <label>
+                        <span>📅</span>
+                        <span>تاريخ التسليم</span>
+                        <span class="date-optional-badge">اختياري</span>
+                    </label>
+                    <div class="date-input-wrapper">
+                        <input type="text" id="deliveryDate" placeholder="اختر التاريخ..." readonly>
+                        <button type="button" class="date-picker-btn" id="btnOpenDatePicker" title="اختر التاريخ">
+                            <span>📆</span>
+                        </button>
+                        <div class="date-today-badge" id="dateTodayBadge">اليوم</div>
+                    </div>
+                    <p class="date-hint">
+                        <span>💡</span>
+                        لو سيبتها فاضية هيتم استخدام تاريخ اليوم تلقائياً
+                    </p>
+                </div>
+                
+                <!-- Custom Date Picker Modal -->
+                <div class="date-picker-overlay" id="datePickerOverlay">
+                    <div class="date-picker-box">
+                        <div class="date-picker-header">
+                            <button class="date-nav-btn" id="datePrevMonth">‹</button>
+                            <div class="date-picker-title" id="datePickerTitle">يوليو 2026</div>
+                            <button class="date-nav-btn" id="dateNextMonth">›</button>
+                        </div>
+                        <div class="date-picker-days">
+                            <span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span>
+                        </div>
+                        <div class="date-picker-grid" id="datePickerGrid"></div>
+                        <div class="date-picker-footer">
+                            <button class="date-picker-clear" id="datePickerClear">مسح</button>
+                            <button class="date-picker-today" id="datePickerToday">اليوم</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>📝 ملاحظات (اختياري)</label>
+                    <textarea id="deliveryNotes" placeholder="أي ملاحظات إضافية..."></textarea>
+                </div>
+                <button class="btn btn-primary" id="btnSaveDelivery" style="width: 100%; justify-content: center;">
+                    <span>✅</span>
+                    <span>حفظ التسليم</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Deliveries List -->
+        <div id="deliveriesList">
+            <div class="empty-state">
+                <div class="icon">📦</div>
+                <h3>جاري التحميل...</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== SECTION: REVIEWS ====== -->
+    <section id="reviews" class="section">
+        <!-- Add Review Form (Admin Only) -->
+        <div class="admin-panel" id="addReviewForm">
+            <div class="card">
+                <div class="card-title">
+                    <span class="icon">📸</span>
+                    إضافة صورة رأي عميل جديد
+                </div>
+                <div class="form-group">
+                    <label>📸 صورة الرأي / الشكر</label>
+                    <div class="upload-area" id="reviewUpload">
+                        <input type="file" id="reviewFile" accept="image/*">
+                        <div class="upload-content">
+                            <div class="upload-icon">📸</div>
+                            <div class="upload-text">اضغط لرفع صورة الرأي</div>
+                        </div>
+                        <img class="upload-preview" id="reviewPreview" alt="معاينة الرأي">
+                    </div>
+                    <button class="upload-remove" id="reviewRemove">❌ إزالة الصورة</button>
+                </div>
+                <button class="btn btn-success" id="btnSaveReview" style="width: 100%; justify-content: center;">
+                    <span>⭐</span>
+                    <span>حفظ صورة الرأي</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Reviews List -->
+        <div id="reviewsList">
+            <div class="empty-state">
+                <div class="icon">⭐</div>
+                <h3>جاري التحميل...</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== ADMIN LOGIN OVERLAY ====== -->
+    <div class="admin-login-overlay" id="adminLoginOverlay">
+        <div class="admin-login-box">
+            <button class="back-btn" id="btnBackFromLogin" style="margin-bottom: 15px; width: 100%; justify-content: center;">
+                <span>⬅️</span>
+                <span>رجوع</span>
+            </button>
+            <div class="lock-icon">🔐</div>
+            <h2>دخول الأدمن</h2>
+            <p>أدخل كود الأدمن للوصول للوحة التحكم</p>
+            <input type="password" id="adminCodeInput" placeholder="••••••••" maxlength="20">
+            <button class="btn btn-primary" id="btnAdminLogin" style="width: 100%; justify-content: center;">
+                <span>🔓</span>
+                <span>دخول</span>
+            </button>
+            <p style="margin-top: 15px; font-size: 0.8rem; color: var(--text-muted);">
+                الجهاز اللي هيدخل الكود الصح هيتحفظ كأدمن دايماً
+            </p>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal-overlay" id="imageModal">
+        <button class="modal-close" id="btnModalClose">✕</button>
+        <img id="modalImage" src="" alt="صورة مكبرة">
+    </div>
+
+    <!-- Compression Overlay -->
+    <div class="compression-overlay" id="compressionOverlay">
+        <div class="spinner"></div>
+        <p id="compressionText">جاري ضغط الصور...</p>
+        <div class="progress-bar">
+            <div class="progress-bar-fill" id="compressionProgress"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Custom Date Picker Modal -->
+    <div class="date-picker-overlay" id="datePickerOverlay">
+        <div class="date-picker-box">
+            <div class="date-picker-header">
+                <button class="date-nav-btn" id="datePrevMonth">‹</button>
+                <div class="date-picker-title" id="datePickerTitle">يوليو 2026</div>
+                <button class="date-nav-btn" id="dateNextMonth">›</button>
+            </div>
+            <div class="date-picker-days">
+                <span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span>
+            </div>
+            <div class="date-picker-grid" id="datePickerGrid"></div>
+            <div class="date-picker-footer">
+                <button class="date-picker-clear" id="datePickerClear">مسح</button>
+                <button class="date-picker-today" id="datePickerToday">اليوم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
